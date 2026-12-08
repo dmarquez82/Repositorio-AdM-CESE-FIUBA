@@ -272,6 +272,9 @@
 
 	_loopEco3_dsp:
 		ldr r4, [r6], #4         // r4 = 2 muestras atrasadas: signal[n-882+1]:signal[n-882]
+		// No se usa asr sobre el registro: con 2 muestras empaquetadas, el bit 16
+		// pasaría al bit 15 y corrompería el signo de la muestra baja.
+		// shadd16 con 0 divide por 2 cada media palabra por separado.
 		shadd16 r4, r4, r7       // En cada media palabra: (muestra + 0)/2 -> divide por 2 con signo
 		ldr r5, [r0], #4         // r5 = 2 muestras actuales: signal[n+1]:signal[n]
 		sadd16 r4, r5, r4        // En cada media palabra: actual + atrasada/2
