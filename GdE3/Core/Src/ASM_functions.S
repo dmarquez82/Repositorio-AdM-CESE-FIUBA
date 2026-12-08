@@ -298,7 +298,7 @@
 
 Conclusiones:
 - Las tres versiones dan el mismo resultado en los tres ejercicios.
-- ASM es entre 3 y 5 veces más rápido que C.
+- ASM es entre 3 y 6 veces más rápido que C.
 - DSP mejora sobre ASM según cuántas muestras procesa cada instrucción.
 - Sin configurar nada del nivel de optimización del compilador, se observa claramente
   la mejora en cantidad de ciclos utilizados al implementar ASM y luego DSP.
