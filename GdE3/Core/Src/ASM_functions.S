@@ -119,7 +119,7 @@
 		asr r4, r4, #1           // r4 = (x - y)/2 (desplazamiento aritmético: conserva el signo)
 		strb r4, [r0], #1        // *e = r4 (8 bits); e++
 		subs r3, #1              // longitud --
-		bne _loop2               // ¿Quedan muestras?
+		bne _loop2               // Quedan muestras?
 
 	_exit2:
 		pop {r4, r5}             // Se recuperan los valores de los registros
@@ -157,7 +157,7 @@
 		                         // (la resta se hace internamente con 9 bits: no desborda)
 		str r4, [r0], #4         // Se guardan los 4 resultados; e += 4
 		subs r3, #1              // Contador --
-		bne _loop2_dsp           // ¿Quedan paquetes?
+		bne _loop2_dsp           // Quedan paquetes?
 
 	_exit2_dsp:
 		pop {r4, r5}             // Se recuperan los valores de los registros
@@ -281,7 +281,7 @@
 		sadd16 r4, r5, r4        // En cada media palabra: actual + atrasada/2
 		str r4, [r1], #4         // Se guardan las 2 muestras con eco; sig_eco += 2
 		subs r3, #1              // Contador --
-		bne _loopEco3_dsp        // ¿Quedan pares de muestras?
+		bne _loopEco3_dsp        // Quedan pares de muestras?
 
 	_exit3_dsp:
 		pop {r4 - r7}            // Se recuperan los valores de los registros
