@@ -40,7 +40,7 @@
 		ldrsh r4, [r0], #2       // r4 = *vecIn (16 bits con signo); vecIn++
 		mla r2, r4, r4, r2       // Acumulador += muestra * muestra
 		subs r3, #1              // Contador --
-		bne _loop1               // ¿Quedan muestras?
+		bne _loop1               // Quedan muestras?
 
 		udiv r2, r2, r1          // Potencia = acumulador / N
 
@@ -76,7 +76,7 @@
 		ldr r4, [r0], #4         // r4 = x[n+1]:x[n] (2 muestras de 16 bits); vecIn += 2
 		smlad r2, r4, r4, r2     // Acumulador += x[n]*x[n] + x[n+1]*x[n+1]
 		subs r3, #1              // Contador --
-		bne _loop1_dsp           // ¿Quedan pares de muestras?
+		bne _loop1_dsp           // Quedan pares de muestras?
 		// Acumulador de 32 bits: puede desbordar con señales de gran amplitud
 		// (cada cuadrado llega a 2^30). Criterio confirmado con el profesor.
 
@@ -195,9 +195,9 @@
 		mov r3, #0               // n = 0
 
 	_loopCopia3:
-		cmp r3, r2               // ¿Se llegó al final de la señal?
+		cmp r3, r2               // Se llegó al final de la señal?
 		bhs _exit3               // Si n >= lon, termina (señal más corta que el retardo)
-		cmp r3, r5               // ¿Se llegó a la muestra 882?
+		cmp r3, r5               // Se llegó a la muestra 882?
 		bhs _loopEco3            // Si n >= 882, empieza el eco
 		ldrh r4, [r0, r3, LSL #1] // r4 = signal[n]
 		strh r4, [r1, r3, LSL #1] // sig_eco[n] = signal[n] (copia sin eco)
@@ -205,7 +205,7 @@
 		b _loopCopia3
 
 	_loopEco3:
-		cmp r3, r2               // ¿Se llegó al final de la señal?
+		cmp r3, r2               // Se llegó al final de la señal?
 		bhs _exit3               // Si n >= lon, termina
 		sub r6, r3, r5           // r6 = n - 882
 		ldrsh r4, [r0, r6, LSL #1] // r4 = signal[n - 882] (16 bits con signo)
