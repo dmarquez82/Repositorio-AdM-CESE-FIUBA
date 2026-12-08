@@ -191,7 +191,7 @@
 		cbz r0, _exit3           // Salir si signal es una dirección nula
 		cbz r1, _exit3           // Salir si sig_eco es una dirección nula
 
-		movw r5, #882            // r5 = retardo en muestras (882 no se puede usar como inmediato en cmp)
+		mov r5, #882             // r5 = retardo en muestras (882 no se puede usar como inmediato en cmp)
 		mov r3, #0               // n = 0
 
 	_loopCopia3:
@@ -245,7 +245,7 @@
 		cbz r1, _exit3_dsp       // Salir si sig_eco es una dirección nula
 
 		mov r6, r0               // r6 = puntero a la muestra atrasada (arranca en signal[0])
-		movw r5, #882            // r5 = retardo en muestras
+		mov r5, #882             // r5 = retardo en muestras
 
 		// Parte 1: copia de las muestras 0 a 881, de a 2 por iteración
 		mov r3, r2               // Cantidad a copiar = lon...
