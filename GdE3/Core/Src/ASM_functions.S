@@ -272,6 +272,7 @@
 
 	_loopEco3_dsp:
 		ldr r4, [r6], #4         // r4 = 2 muestras atrasadas: signal[n-882+1]:signal[n-882]
+		// Desafío oculto mencionado en clase: cómo dividir por 2 con datos empaquetados.
 		// No se usa asr sobre el registro: con 2 muestras empaquetadas, el bit 16
 		// pasaría al bit 15 y corrompería el signo de la muestra baja.
 		// shadd16 con 0 divide por 2 cada media palabra por separado.
