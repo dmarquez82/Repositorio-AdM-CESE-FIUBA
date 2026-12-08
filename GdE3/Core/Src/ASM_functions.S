@@ -286,3 +286,20 @@
 	_exit3_dsp:
 		pop {r4 - r7}            // Se recuperan los valores de los registros
 		bx lr
+
+
+/* Comparación de ciclos (DWT->CYCCNT, NUCLEO-F446RE a 84 MHz, compilación Debug -O0)
+
+   Ejercicio            |   C    |  ASM   |  DSP
+   ---------------------+--------+--------+-------
+   1 - Potencia (N=10)  |    514 |     93 |    62
+   2 - medDif (N=16)    |    787 |    169 |    62
+   3 - Eco (N=2048)     |  93005 |  29209 |  9913
+
+Conclusiones:
+- Las tres versiones dan el mismo resultado en los tres ejercicios.
+- ASM es entre 3 y 5 veces más rápido que C.
+- DSP mejora sobre ASM según cuántas muestras procesa cada instrucción.
+- Sin configurar nada del nivel de optimización del compilador, se observa claramente
+  la mejora en cantidad de ciclos utilizados al implementar ASM y luego DSP.
+*/
